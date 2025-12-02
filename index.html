@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IBDP Global Politics Review: Development</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        /* Custom font */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+        }
+
+        /* Animations */
+        .fade-in {
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Tab Styles */
+        .tab-button {
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .tab-active {
+            color: #4f46e5; /* indigo-600 */
+            background-color: #e0e7ff; /* indigo-100 */
+        }
+        
+        .tab-active::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background-color: #4f46e5;
+        }
+
+        /* Flashcard Flip Effect */
+        .flashcard-container {
+            perspective: 1000px;
+        }
+        
+        .flashcard-inner {
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+        
+        .flashcard-flipped .flashcard-inner {
+            transform: rotateY(180deg);
+        }
+
+        /* Quiz Styles */
+        .quiz-option {
+            transition: all 0.2s ease;
+        }
+        
+        .quiz-option:hover:not(:disabled) {
+            transform: translateX(5px);
+            border-color: #6366f1;
+        }
+
+        .quiz-option.correct {
+            background-color: #d1fae5; /* emerald-100 */
+            color: #065f46; /* emerald-800 */
+            border-color: #059669;
+            font-weight: 600;
+        }
+        
+        .quiz-option.incorrect {
+            background-color: #fee2e2; /* red-100 */
+            color: #991b1b; /* red-800 */
+            border-color: #dc2626;
+        }
+        
+        .quiz-option:disabled {
+            cursor: default;
+        }
+    </style>
+</head>
+<body class="text-gray-800 min-h-screen flex flex-col">
+
+    <!-- Navbar/Header -->
+    <header class="bg-indigo-700 text-white shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto max-w-5xl p-4 md:px-8 flex flex-col md:flex-row justify-between items-center">
+            <div>
+                <div class="flex items-center gap-2 mb-1">
+                    <i data-lucide="globe" class="w-6 h-6"></i>
+                    <h1 class="text-xl md:text-2xl font-bold tracking-tight">IBDP Global Politics</h1>
+                </div>
+                <h2 class="text-indigo-200 text-sm md:text-base font-medium">Unit: Development & Sustainability</h2>
+            </div>
+            <div class="mt-4 md:mt-0 text-indigo-200 text-xs md:text-sm bg-indigo-800 px-3 py-1 rounded-full border border-indigo-600">
+                Exam Review Mode
+            </div>
+        </div>
+    </header>
+
+    <div class="container mx-auto max-w-5xl p-4 md:p-8 flex-grow">
+        
+        <!-- Tab Navigation -->
+        <nav class="mb-8 bg-white rounded-xl shadow-md overflow-hidden">
+            <ul class="flex flex-col sm:flex-row border-b border-gray-100">
+                <li class="flex-1">
+                    <button data-tab-target="#notes" class="tab-button tab-active w-full text-center py-4 px-6 flex items-center justify-center gap-2 text-gray-600 hover:bg-gray-50 font-medium">
+                        <i data-lucide="book-open" class="w-4 h-4"></i>
+                        Study Notes
+                    </button>
+                </li>
+                <li class="flex-1">
+                    <button data-tab-target="#flashcards" class="tab-button w-full text-center py-4 px-6 flex items-center justify-center gap-2 text-gray-600 hover:bg-gray-50 font-medium">
+                        <i data-lucide="layers" class="w-4 h-4"></i>
+                        Flashcards
+                    </button>
+                </li>
+                <li class="flex-1">
+                    <button data-tab-target="#quiz" class="tab-button w-full text-center py-4 px-6 flex items-center justify-center gap-2 text-gray-600 hover:bg-gray-50 font-medium">
+                        <i data-lucide="check-circle" class="w-4 h-4"></i>
+                        Practice Quiz
+                    </button>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="min-h-[500px]">
+            
+            <!-- Notes Content -->
+            <section id="notes" class="tab-content fade-in">
+                <div class="bg-white p-6 md:p-10 rounded-xl shadow-md border border-gray-100">
+                    <div class="flex items-center gap-3 mb-6 pb-4 border-b border-gray-100">
+                        <div class="bg-indigo-100 p-2 rounded-lg text-indigo-600">
+                            <i data-lucide="book-open" class="w-6 h-6"></i>
+                        </div>
+                        <h2 class="text-3xl font-bold text-gray-800">Key Concepts</h2>
+                    </div>
+                    
+                    <!-- Section: Defining Development -->
+                    <div class="mb-10">
+                        <h3 class="text-xl font-bold text-indigo-700 mb-4 flex items-center gap-2">
+                            <span class="bg-indigo-600 text-white w-6 h-6 rounded-full flex items-center justify-center text-sm">1</span>
+                            Defining Development
+                        </h3>
+                        <p class="mb-4 text-gray-600 leading-relaxed">Development is a complex and contested concept. It's not just about economic growth; it encompasses social, political, and environmental dimensions.</p>
+                        
+                        <div class="space-y-4">
+                            <div class="bg-gray-50 p-4 rounded-lg border-l-4 border-blue-500">
+                                <strong class="text-gray-900 block mb-1">Economic Development</strong>
+                                <span class="text-gray-600">Traditionally measured by <strong>GDP</strong> or <strong>GNI</strong> per capita. Focuses on industrialization, trade, and increased production.</span>
+                            </div>
+                            <div class="bg-gray-50 p-4 rounded-lg border-l-4 border-purple-500">
+                                <strong class="text-gray-900 block mb-1">Human Development</strong>
+                                <span class="text-gray-600">Championed by economists like <strong>Amartya Sen</strong> ("development as freedom"). Focuses on expanding human capabilities (health, education) and choices. Measured by the <strong>HDI</strong>.</span>
+                            </div>
+                            <div class="bg-gray-50 p-4 rounded-lg border-l-4 border-green-500">
+                                <strong class="text-gray-900 block mb-1">Sustainable Development</strong>
+                                <span class="text-gray-600">Defined in the 1987 Brundtland Report: "Development that meets the needs of the present without compromising the ability of future generations to meet their own needs."</span>
+                                
+                                <div class="mt-4 bg-white p-4 rounded border border-gray-200 text-center">
+                                    <p class="text-sm font-semibold text-gray-500 mb-2">The Three Pillars</p>
+                                    <div class="flex flex-wrap justify-center gap-2">
+                                        <span class="px-3 py-1 bg-green-100 text-green-800 rounded-full text-sm">Environmental Protection</span>
+                                        <span class="px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-sm">Economic Viability</span>
+                                        <span class="px-3 py-1 bg-red-100 text-red-800 rounded-full text-sm">Social Equity</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section: Measuring Development -->
+                    <div class="mb-10">
+                        <h3 class="text-xl font-bold text-indigo-700 mb-4 flex items-center gap-2">
+                            <span class="bg-indigo-600 text-white w-6 h-6 rounded-full flex items-center justify-center text-sm">2</span>
+                            Measuring Development
+                        </h3>
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div class="border border-gray-200 p-5 rounded-lg hover:shadow-md transition-shadow">
+                                <div class="flex items-center gap-2 mb-2 text-indigo-600">
+                                    <i data-lucide="trending-up" class="w-5 h-5"></i>
+                                    <strong class="font-bold">GDP/GNI per capita</strong>
+                                </div>
+                                <p class="text-sm text-gray-600">Total economic output/income divided by population. Often adjusted for <strong>PPP</strong> (Purchasing Power Parity).</p>
+                            </div>
+                            <div class="border border-gray-200 p-5 rounded-lg hover:shadow-md transition-shadow">
+                                <div class="flex items-center gap-2 mb-2 text-indigo-600">
+                                    <i data-lucide="users" class="w-5 h-5"></i>
+                                    <strong class="font-bold">HDI (Human Development Index)</strong>
+                                </div>
+                                <ul class="text-sm text-gray-600 list-disc list-inside space-y-1">
+                                    <li>Life Expectancy (Health)</li>
+                                    <li>Years of Schooling (Education)</li>
+                                    <li>GNI per capita (Standard of Living)</li>
+                                </ul>
+                            </div>
+                            <div class="border border-gray-200 p-5 rounded-lg hover:shadow-md transition-shadow">
+                                <div class="flex items-center gap-2 mb-2 text-indigo-600">
+                                    <i data-lucide="scale" class="w-5 h-5"></i>
+                                    <strong class="font-bold">GII (Gender Inequality Index)</strong>
+                                </div>
+                                <p class="text-sm text-gray-600">Measures disparities in reproductive health, empowerment (e.g., parliament seats), and labor market participation.</p>
+                            </div>
+                            <div class="border border-gray-200 p-5 rounded-lg hover:shadow-md transition-shadow">
+                                <div class="flex items-center gap-2 mb-2 text-indigo-600">
+                                    <i data-lucide="home" class="w-5 h-5"></i>
+                                    <strong class="font-bold">MPI (Multidimensional Poverty Index)</strong>
+                                </div>
+                                <p class="text-sm text-gray-600">Identifies deprivations at the household level: lack of clean water, electricity, assets, etc.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section: Theories -->
+                    <div class="mb-10">
+                        <h3 class="text-xl font-bold text-indigo-700 mb-4 flex items-center gap-2">
+                            <span class="bg-indigo-600 text-white w-6 h-6 rounded-full flex items-center justify-center text-sm">3</span>
+                            Theories of Development
+                        </h3>
+                        <div class="space-y-4">
+                            <details class="group border border-gray-200 rounded-lg open:bg-gray-50 transition-colors">
+                                <summary class="flex justify-between items-center font-medium cursor-pointer list-none p-4 text-gray-800">
+                                    <span>Modernization Theory (1950s-60s)</span>
+                                    <span class="transition group-open:rotate-180">
+                                        <i data-lucide="chevron-down" class="w-4 h-4"></i>
+                                    </span>
+                                </summary>
+                                <div class="text-gray-600 p-4 pt-0 border-t border-gray-200 group-open:border-gray-200 border-transparent">
+                                    <p class="mb-2"><strong>Core Idea:</strong> Linear progression from "traditional" to "modern" (Rostow's 5 Stages).</p>
+                                    <p class="text-sm italic">Critique: Eurocentric; ignores colonialism.</p>
+                                </div>
+                            </details>
+
+                            <details class="group border border-gray-200 rounded-lg open:bg-gray-50 transition-colors">
+                                <summary class="flex justify-between items-center font-medium cursor-pointer list-none p-4 text-gray-800">
+                                    <span>Dependency Theory (1960s-70s)</span>
+                                    <span class="transition group-open:rotate-180">
+                                        <i data-lucide="chevron-down" class="w-4 h-4"></i>
+                                    </span>
+                                </summary>
+                                <div class="text-gray-600 p-4 pt-0 border-t border-gray-200 group-open:border-gray-200 border-transparent">
+                                    <p class="mb-2"><strong>Core Idea:</strong> World Systems Theory (Wallerstein). The "Core" (rich) extracts wealth from the "Periphery" (poor), maintaining underdevelopment.</p>
+                                    <p class="text-sm italic">Critique: Doesn't explain rising economies like the Asian Tigers.</p>
+                                </div>
+                            </details>
+
+                            <details class="group border border-gray-200 rounded-lg open:bg-gray-50 transition-colors">
+                                <summary class="flex justify-between items-center font-medium cursor-pointer list-none p-4 text-gray-800">
+                                    <span>Neoliberalism (1980s-Present)</span>
+                                    <span class="transition group-open:rotate-180">
+                                        <i data-lucide="chevron-down" class="w-4 h-4"></i>
+                                    </span>
+                                </summary>
+                                <div class="text-gray-600 p-4 pt-0 border-t border-gray-200 group-open:border-gray-200 border-transparent">
+                                    <p class="mb-2"><strong>Core Idea:</strong> Free markets, privatization, deregulation. Associated with the "Washington Consensus" (IMF/World Bank policies).</p>
+                                    <p class="text-sm italic">Critique: Structural Adjustment Programs (SAPs) often hurt the poor.</p>
+                                </div>
+                            </details>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Flashcards Content -->
+            <section id="flashcards" class="tab-content hidden fade-in">
+                <div class="max-w-2xl mx-auto mt-10">
+                    <div class="text-center mb-6">
+                        <h2 class="text-2xl font-bold text-gray-800">Key Term Flashcards</h2>
+                        <p class="text-gray-500">Test your recall of important definitions</p>
+                    </div>
+                    
+                    <!-- Flashcard Container -->
+                    <div id="flashcard-container" class="relative w-full h-80 rounded-2xl shadow-xl cursor-pointer bg-white group hover:shadow-2xl transition-all duration-300" onclick="flipCard()">
+                        
+                        <!-- Front -->
+                        <div id="card-front" class="absolute inset-0 flex flex-col items-center justify-center p-8 text-center bg-white rounded-2xl backface-hidden">
+                            <span class="text-xs font-bold text-indigo-500 uppercase tracking-widest mb-4">Question</span>
+                            <p id="card-front-text" class="text-2xl font-semibold text-gray-800"></p>
+                            <div class="absolute bottom-6 text-gray-400 text-sm flex items-center gap-1">
+                                <i data-lucide="rotate-cw" class="w-4 h-4"></i> Click to flip
+                            </div>
+                        </div>
+
+                        <!-- Back -->
+                        <div id="card-back" class="hidden absolute inset-0 flex flex-col items-center justify-center p-8 text-center bg-indigo-600 rounded-2xl backface-hidden">
+                            <span class="text-xs font-bold text-indigo-200 uppercase tracking-widest mb-4">Answer</span>
+                            <p id="card-back-text" class="text-xl text-white font-medium"></p>
+                            <div class="absolute bottom-6 text-indigo-300 text-sm flex items-center gap-1">
+                                <i data-lucide="rotate-cw" class="w-4 h-4"></i> Click to flip back
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Controls -->
+                    <div class="flex justify-between items-center mt-8 px-4">
+                        <button id="prev-card" class="flex items-center gap-2 text-gray-600 hover:text-indigo-600 bg-white border border-gray-200 hover:border-indigo-600 py-2 px-6 rounded-full transition-all">
+                            <i data-lucide="arrow-left" class="w-4 h-4"></i> Previous
+                        </button>
+                        <span id="card-counter" class="text-gray-500 font-mono font-medium bg-gray-100 px-3 py-1 rounded-full text-sm"></span>
+                        <button id="next-card" class="flex items-center gap-2 text-white bg-indigo-600 hover:bg-indigo-700 py-2 px-6 rounded-full shadow-md transition-all">
+                            Next <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Quiz Content -->
+            <section id="quiz" class="tab-content hidden fade-in">
+                <div class="max-w-2xl mx-auto mt-6 bg-white p-8 rounded-xl shadow-lg border border-gray-100">
+                    <div class="flex items-center gap-3 mb-8 border-b border-gray-100 pb-6">
+                        <div class="bg-indigo-100 p-2 rounded-lg text-indigo-600">
+                            <i data-lucide="check-circle" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-2xl font-bold text-gray-800">Practice Quiz</h2>
+                            <p class="text-sm text-gray-500">Select the best answer for each question.</p>
+                        </div>
+                    </div>
+
+                    <!-- Quiz Question Area -->
+                    <div id="quiz-question-container">
+                        <div class="mb-2 text-indigo-600 text-sm font-semibold tracking-wide">QUESTION</div>
+                        <p id="quiz-question" class="text-xl font-medium text-gray-800 mb-8 leading-relaxed"></p>
+                        
+                        <div id="quiz-options" class="space-y-3">
+                            <!-- Options injected by JS -->
+                        </div>
+
+                        <button id="quiz-next" class="hidden w-full mt-8 bg-gray-900 text-white py-4 rounded-xl hover:bg-black transition-colors flex items-center justify-center gap-2 font-semibold">
+                            Next Question <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+
+                    <!-- Quiz Results Area -->
+                    <div id="quiz-results" class="hidden text-center py-10">
+                        <div class="bg-indigo-50 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6">
+                            <i data-lucide="trophy" class="w-10 h-10 text-indigo-600"></i>
+                        </div>
+                        <h3 class="text-3xl font-bold text-gray-900 mb-2">Quiz Complete!</h3>
+                        <p class="text-gray-500 mb-8">Here is how you performed:</p>
+                        
+                        <div class="text-5xl font-bold text-indigo-600 mb-10" id="quiz-score"></div>
+                        
+                        <button id="quiz-restart" class="inline-flex items-center gap-2 bg-indigo-600 text-white py-3 px-8 rounded-full hover:bg-indigo-700 transition-colors font-medium shadow-lg hover:shadow-xl transform hover:-translate-y-0.5">
+                            <i data-lucide="refresh-cw" class="w-4 h-4"></i> Restart Quiz
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="mt-auto py-6 text-center text-gray-400 text-sm">
+        <p>&copy; 2024 IBDP Global Politics Review. Educational use only.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Initialize Lucide Icons
+            lucide.createIcons();
+
+            // --- Tab Navigation Logic ---
+            const tabButtons = document.querySelectorAll('.tab-button');
+            const tabContents = document.querySelectorAll('.tab-content');
+
+            tabButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const target = document.querySelector(button.dataset.tabTarget);
+
+                    // Hide all content
+                    tabContents.forEach(content => {
+                        content.classList.add('hidden');
+                        content.classList.remove('fade-in'); // Reset animation
+                    });
+                    
+                    // Deactivate all buttons
+                    tabButtons.forEach(btn => btn.classList.remove('tab-active'));
+
+                    // Show target content logic
+                    target.classList.remove('hidden');
+                    void target.offsetWidth; // Trigger reflow for animation
+                    target.classList.add('fade-in');
+                    
+                    // Activate clicked button
+                    button.classList.add('tab-active');
+                });
+            });
+
+            // --- Flashcard Logic ---
+            const flashcards = [
+                { q: "What is the HDI?", a: "Human Development Index. A composite measure of life expectancy, education (mean/expected years of schooling), and GNI per capita." },
+                { q: "What is Dependency Theory?", a: "A theory that resources flow from a 'periphery' of poor states to a 'core' of wealthy states, enriching the latter at the expense of the former. (e.g., Frank, Wallerstein)" },
+                { q: "What are Structural Adjustment Programs (SAPs)?", a: "Policies implemented by the IMF and World Bank (Washington Consensus) as conditions for loans, typically involving privatization, deregulation, and cuts to public spending." },
+                { q: "What is the GII?", a: "Gender Inequality Index. Measures gender disparities in reproductive health, empowerment (parliamentary seats, education), and labor market participation." },
+                { q: "What is Modernization Theory?", a: "A theory that all societies progress through similar linear stages of development, from 'traditional' to 'modern' (industrialized). (e.g., Rostow)" },
+                { q: "What is ODA?", a: "Official Development Assistance. Aid given by governments to promote economic development and welfare in developing countries." },
+                { q: "What are the SDGs?", a: "Sustainable Development Goals. A set of 17 global goals adopted by the UN in 2015, aiming to end poverty, protect the planet, and ensure prosperity for all by 2030." },
+                { q: "What is Microcredit?", a: "Small loans provided to impoverished borrowers who typically lack collateral and access to traditional banking. (e.g., Grameen Bank)." },
+                { q: "What is the 'Washington Consensus'?", a: "A set of 10 neoliberal economic policy prescriptions (privatization, free trade, deregulation) considered the standard reform package for developing countries by Washington-based institutions." },
+                { q: "What is development as defined by Amartya Sen?", a: "Development as 'freedom' - the expansion of human capabilities and choices, rather than just economic growth." }
+            ];
+
+            let currentCardIndex = 0;
+            let isFront = true;
+
+            const cardFront = document.getElementById('card-front');
+            const cardBack = document.getElementById('card-back');
+            const cardFrontText = document.getElementById('card-front-text');
+            const cardBackText = document.getElementById('card-back-text');
+            const cardCounter = document.getElementById('card-counter');
+            const prevButton = document.getElementById('prev-card');
+            const nextButton = document.getElementById('next-card');
+
+            function showFlashcard(index) {
+                // Ensure we start on front when switching cards
+                if (!isFront) {
+                    flipCardUI(true); // Force flip to front
+                }
+                setTimeout(() => {
+                    cardFrontText.textContent = flashcards[index].q;
+                    cardBackText.textContent = flashcards[index].a;
+                    cardCounter.textContent = `${index + 1} / ${flashcards.length}`;
+                }, 150); // Small delay for smoother transition visually
+            }
+
+            function flipCardUI(forceFront = false) {
+                if (forceFront || !isFront) {
+                    cardFront.classList.remove('hidden');
+                    cardBack.classList.add('hidden');
+                    isFront = true;
+                } else {
+                    cardFront.classList.add('hidden');
+                    cardBack.classList.remove('hidden');
+                    isFront = false;
+                }
+            }
+
+            // Expose to window for the onclick handler
+            window.flipCard = function() {
+               flipCardUI();
+            }
+
+            prevButton.addEventListener('click', (e) => {
+                e.stopPropagation();
+                currentCardIndex = (currentCardIndex - 1 + flashcards.length) % flashcards.length;
+                showFlashcard(currentCardIndex);
+            });
+
+            nextButton.addEventListener('click', (e) => {
+                e.stopPropagation();
+                currentCardIndex = (currentCardIndex + 1) % flashcards.length;
+                showFlashcard(currentCardIndex);
+            });
+
+            // Initialize first card
+            cardFrontText.textContent = flashcards[0].q;
+            cardBackText.textContent = flashcards[0].a;
+            cardCounter.textContent = `1 / ${flashcards.length}`;
+
+
+            // --- Quiz Logic ---
+            const quizQuestions = [
+                {
+                    q: "Which of these is NOT a component of the Human Development Index (HDI)?",
+                    options: ["Life expectancy", "Education", "GNI per capita", "Gender equality"],
+                    answer: "Gender equality"
+                },
+                {
+                    q: "Which development theory suggests that poor countries are kept poor by their relationship with wealthy countries?",
+                    options: ["Modernization Theory", "Neoliberalism", "Dependency Theory", "Sustainable Development"],
+                    answer: "Dependency Theory"
+                },
+                {
+                    q: "The 'Washington Consensus' is most closely associated with which development model?",
+                    options: ["Neoliberalism", "Dependency Theory", "Post-Modernism", "Socialism"],
+                    answer: "Neoliberalism"
+                },
+                {
+                    q: "Which IGO is primarily responsible for providing long-term loans for development projects like dams and roads?",
+                    options: ["The World Trade Organization (WTO)", "The World Bank", "The International Monetary Fund (IMF)", "The United Nations (UN)"],
+                    answer: "The World Bank"
+                },
+                {
+                    q: "The Sustainable Development Goals (SDGs) replaced which previous framework in 2015?",
+                    options: ["The Millennium Development Goals (MDGs)", "The Bretton Woods System", "The Structural Adjustment Programs (SAPs)", "The Kyoto Protocol"],
+                    answer: "The Millennium Development Goals (MDGs)"
+                },
+                {
+                    q: "Amartya Sen is most famous for defining development as:",
+                    options: ["Economic growth", "Industrialization", "Capability and freedom", "A high Happy Planet Index"],
+                    answer: "Capability and freedom"
+                }
+            ];
+
+            let currentQuizIndex = 0;
+            let score = 0;
+
+            const quizQuestionContainer = document.getElementById('quiz-question-container');
+            const quizResults = document.getElementById('quiz-results');
+            const quizQuestion = document.getElementById('quiz-question');
+            const quizOptions = document.getElementById('quiz-options');
+            const quizNext = document.getElementById('quiz-next');
+            const quizScore = document.getElementById('quiz-score');
+            const quizRestart = document.getElementById('quiz-restart');
+
+            function showQuizQuestion(index) {
+                // Reset for next question
+                quizOptions.innerHTML = '';
+                quizNext.classList.add('hidden');
+                
+                const q = quizQuestions[index];
+                quizQuestion.textContent = q.q;
+
+                q.options.forEach(optionText => {
+                    const button = document.createElement('button');
+                    button.textContent = optionText;
+                    button.classList.add('quiz-option', 'block', 'w-full', 'p-5', 'border-2', 'border-gray-200', 'bg-gray-50', 'rounded-xl', 'text-left', 'hover:bg-white', 'text-gray-700', 'font-medium', 'text-lg');
+                    button.addEventListener('click', () => checkAnswer(optionText, q.answer, button));
+                    quizOptions.appendChild(button);
+                });
+            }
+
+            function checkAnswer(selected, correct, button) {
+                // Disable all option buttons
+                Array.from(quizOptions.children).forEach(btn => {
+                    btn.disabled = true;
+                    // Show correct answer
+                    if (btn.textContent === correct) {
+                        btn.classList.add('correct');
+                        btn.classList.remove('bg-gray-50', 'border-gray-200');
+                    }
+                });
+
+                if (selected === correct) {
+                    score++;
+                } else {
+                    button.classList.add('incorrect');
+                    button.classList.remove('bg-gray-50', 'border-gray-200');
+                }
+
+                quizNext.classList.remove('hidden');
+                lucide.createIcons(); // Refresh icons if we added any dynamically
+            }
+
+            quizNext.addEventListener('click', () => {
+                currentQuizIndex++;
+                if (currentQuizIndex < quizQuestions.length) {
+                    showQuizQuestion(currentQuizIndex);
+                } else {
+                    showQuizResults();
+                }
+            });
+
+            quizRestart.addEventListener('click', () => {
+                currentQuizIndex = 0;
+                score = 0;
+                quizResults.classList.add('hidden');
+                quizQuestionContainer.classList.remove('hidden');
+                showQuizQuestion(currentQuizIndex);
+            });
+
+            function showQuizResults() {
+                quizQuestionContainer.classList.add('hidden');
+                quizResults.classList.remove('hidden');
+                quizScore.textContent = `${score} / ${quizQuestions.length}`;
+            }
+
+            // Initialize first quiz question
+            showQuizQuestion(currentQuizIndex);
+        });
+    </script>
+</body>
+</html>
